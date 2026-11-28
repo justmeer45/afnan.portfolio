@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  src: url('/fonts/DejaVuSansMono-Book.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  src: url('/fonts/DejaVuSansMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist-300.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================================
+   5-COLUMN PINK PRELOADER CURTAIN STYLES
+   ========================================================= */
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  pointer-events: auto;
+}
+
+.preloader-overlay.is-complete {
+  pointer-events: none;
+}
+
+.pink-bar {
+  position: relative;
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(180deg, #f8b8c8 0%, #f3a1b7 52%, #e78ca6 100%);
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  transform: translate3d(0, 0%, 0);
+  will-change: transform;
+  transition: transform 0.92s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.pink-bar:last-child {
+  border-right: none;
+}
+
+.pink-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(218, 120, 148, 0.42) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.preloader-overlay.is-lifting .pink-bar[data-col='4'] {
+  transform: translate3d(0, -104%, 0);
+  transition-delay: 0ms;
+}
+.preloader-overlay.is-lifting .pink-bar[data-col='3'] {
+  transform: translate3d(0, -104%, 0);
+  transition-delay: 75ms;
+}
+.preloader-overlay.is-lifting .pink-bar[data-col='2'] {
+  transform: translate3d(0, -104%, 0);
+  transition-delay: 150ms;
+}
+.preloader-overlay.is-lifting .pink-bar[data-col='1'] {
+  transform: translate3d(0, -104%, 0);
+  transition-delay: 225ms;
+}
+.preloader-overlay.is-lifting .pink-bar[data-col='0'] {
+  transform: translate3d(0, -104%, 0);
+  transition-delay: 300ms;
+}
+
+.greeting-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.greeting-word {
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.85rem, 1.5vw, 1.15rem);
+  letter-spacing: 0.38em;
+  padding-left: 0.38em;
+  color: #382228;
+  text-transform: uppercase;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(5px) scale(0.985);
+  transition:
+    opacity 0.16s ease-out,
+    filter 0.16s ease-out,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+.greeting-word.is-visible {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0px) scale(1);
+}
+
+.greeting-word.is-exiting {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(-5px) scale(1.01);
+}
+
+@keyframes starSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes starSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.star-spin-cw {
+  animation: starSpinSlow 46s linear infinite;
+}
+
+.star-spin-ccw {
+  animation: starSpinReverse 54s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-spin-cw,
+  .star-spin-ccw {
+    animation: none;
+  }
+}
+

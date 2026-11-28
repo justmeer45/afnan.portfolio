@@ -1,0 +1,144 @@
+/* Fixed top-center stage for the notch-style Record Island */
+.stage {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  width: 540px;
+  height: 390px;
+  transform-origin: 50% 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* The island: a black notch hanging from the top edge; the engine sets its size, corners and shadow */
+.island {
+  position: absolute;
+  top: 0;
+  background: #000;
+  pointer-events: auto;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 300ms ease;
+}
+
+.islandInverted {
+  border-color: transparent;
+}
+
+/* The rounded "ears" that blend the island into the top edge */
+.ear {
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.earL {
+  left: -14px;
+  background: radial-gradient(circle at 0 100%, transparent 13.5px, #000 14px);
+}
+.earR {
+  right: -14px;
+  background: radial-gradient(circle at 100% 100%, transparent 13.5px, #000 14px);
+}
+
+/* The open player's content, 510 x 356, faded, blurred, scaled and clipped in */
+.inner {
+  position: absolute;
+  top: 0;
+  width: 510px;
+  height: 356px;
+  transform-origin: 50% 0;
+  font-family: Inter, 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hdr {
+  position: absolute;
+  top: 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.sub {
+  color: #6e6e73;
+  font-weight: 500;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 9999px;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.closeBtn:hover {
+  transform: scale(1.1);
+}
+
+/* Interactive platter hit target (256px circle centered at 146, 197) */
+.platterHit {
+  position: absolute;
+  left: 18px;
+  top: 69px;
+  width: 256px;
+  height: 256px;
+  border-radius: 50%;
+  z-index: 5;
+  cursor: grab;
+  touch-action: none;
+}
+.platterHit:active {
+  cursor: grabbing;
+}
+
+/* The drop target around the platter */
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.big {
+  display: none;
+}
+
+/* The closed pill's content: a small spinning record and the equaliser */
+.pill {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.pillDisc {
+  left: -100px;
+  top: -110px;
+  transform: scale(0.09375);
+}
+
+.pillEq {
+  position: absolute;
+  top: 11.5px;
+  width: 16px;
+  height: 13px;
+  pointer-events: none;
+}
+.pillEq i {
+  width: 2.6px;
+}

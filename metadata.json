@@ -1,0 +1,6 @@
+{
+  "name": "AFNAN",
+  "description": "Interactive 3D creative portfolio of AFNAN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
